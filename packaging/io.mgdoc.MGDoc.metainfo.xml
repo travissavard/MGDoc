@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.mgdoc.MGDoc</id>
+  <metadata_license>MIT</metadata_license>
+  <project_license>MIT</project_license>
+  <name>MGDoc</name>
+  <summary>Open local document files in browser-based editors</summary>
+  <description>
+    <p>MGDoc is an Ubuntu MIME handler for opening document-like local files through Google Docs or Microsoft Word Online. It uploads safe copies to a dedicated MGDoc cloud folder and leaves originals unchanged.</p>
+  </description>
+  <launchable type="desktop-id">mgdoc.desktop</launchable>
+  <provides>
+    <binary>mgdoc</binary>
+  </provides>
+  <releases>
+    <release version="0.1.0" date="2026-05-16"/>
+  </releases>
+</component>

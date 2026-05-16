@@ -1,0 +1,16 @@
+Source: mgdoc
+Section: utils
+Priority: optional
+Maintainer: MGDoc contributors <mgdoc@example.invalid>
+Build-Depends: dpkg-dev, python3
+Standards-Version: 4.6.2
+Rules-Requires-Root: no
+Homepage: https://example.invalid/mgdoc
+
+Package: mgdoc
+Architecture: all
+Depends: python3, python3-requests, python3-keyring, xdg-utils, desktop-file-utils, shared-mime-info
+Recommends: pandoc, libreoffice-writer
+Description: open local documents in browser-based editors
+ MGDoc registers as an Ubuntu desktop MIME handler for document-like local
+ files and opens safe cloud copies in Google Docs or Microsoft Word Online.

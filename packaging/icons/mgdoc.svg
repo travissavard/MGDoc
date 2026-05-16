@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="MGDoc icon">
+  <rect x="18" y="10" width="72" height="108" rx="8" fill="#f7f8fb" stroke="#274060" stroke-width="6"/>
+  <path d="M90 10v30h30" fill="#d8e6f3" stroke="#274060" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M38 54h58M38 72h58M38 90h42" stroke="#2b6cb0" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="96" cy="88" r="20" fill="#2f855a"/>
+  <path d="M87 88h18M96 79v18" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+</svg>

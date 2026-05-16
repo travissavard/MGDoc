@@ -1,0 +1,51 @@
+#!/usr/bin/make -f
+
+PACKAGE := mgdoc
+VERSION := $(shell dpkg-parsechangelog -S Version)
+DEBROOT := debian/$(PACKAGE)
+PYDIST := $(DEBROOT)/usr/lib/python3/dist-packages
+
+.PHONY: clean build build-arch build-indep binary binary-arch binary-indep
+
+clean:
+	rm -rf $(DEBROOT) debian/files debian/*.substvars debian/debhelper-build-stamp
+	find . -type d -name __pycache__ -prune -exec rm -rf {} +
+
+build:
+	python3 -m compileall -q src
+	find src -type d -name __pycache__ -prune -exec rm -rf {} +
+
+build-arch: build
+
+build-indep: build
+
+binary-arch:
+
+binary-indep: build
+	rm -rf $(DEBROOT)
+	install -d -m 0755 $(DEBROOT)/DEBIAN
+	install -d -m 0755 $(DEBROOT)/usr/bin
+	install -d -m 0755 $(PYDIST)
+	install -d -m 0755 $(DEBROOT)/usr/share/applications
+	install -d -m 0755 $(DEBROOT)/usr/share/icons/hicolor/scalable/apps
+	install -d -m 0755 $(DEBROOT)/usr/share/metainfo
+	install -d -m 0755 $(DEBROOT)/usr/share/mime/packages
+	install -d -m 0755 $(DEBROOT)/usr/share/doc/$(PACKAGE)
+	cp -a src/mgdoc $(PYDIST)/
+	install -m 0755 packaging/bin/mgdoc $(DEBROOT)/usr/bin/mgdoc
+	install -m 0644 packaging/mgdoc.desktop $(DEBROOT)/usr/share/applications/mgdoc.desktop
+	install -m 0644 packaging/icons/mgdoc.svg $(DEBROOT)/usr/share/icons/hicolor/scalable/apps/mgdoc.svg
+	install -m 0644 packaging/io.mgdoc.MGDoc.metainfo.xml $(DEBROOT)/usr/share/metainfo/io.mgdoc.MGDoc.metainfo.xml
+	install -m 0644 packaging/mime/mgdoc.xml $(DEBROOT)/usr/share/mime/packages/mgdoc.xml
+	install -m 0644 README.md $(DEBROOT)/usr/share/doc/$(PACKAGE)/README.md
+	install -m 0644 docs/goal.md $(DEBROOT)/usr/share/doc/$(PACKAGE)/GOAL.md
+	install -m 0755 debian/postinst $(DEBROOT)/DEBIAN/postinst
+	install -m 0755 debian/prerm $(DEBROOT)/DEBIAN/prerm
+	install -m 0755 debian/postrm $(DEBROOT)/DEBIAN/postrm
+	find $(DEBROOT) -type d -exec chmod 0755 {} +
+	find $(DEBROOT) -type f -exec chmod go-w {} +
+	chmod 0755 $(DEBROOT)/usr/bin/mgdoc $(DEBROOT)/DEBIAN/postinst $(DEBROOT)/DEBIAN/prerm $(DEBROOT)/DEBIAN/postrm
+	dpkg-gencontrol -p$(PACKAGE) -P$(DEBROOT)
+	dpkg-deb --build --root-owner-group $(DEBROOT) ../$(PACKAGE)_$(VERSION)_all.deb
+
+binary: binary-indep

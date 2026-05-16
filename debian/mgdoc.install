@@ -1,0 +1,6 @@
+packaging/mgdoc.desktop usr/share/applications/
+packaging/io.mgdoc.MGDoc.metainfo.xml usr/share/metainfo/
+packaging/icons/mgdoc.svg usr/share/icons/hicolor/scalable/apps/
+packaging/mime/mgdoc.xml usr/share/mime/packages/
+packaging/bin/mgdoc usr/bin/
+src/mgdoc usr/lib/python3/dist-packages/

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=MGDoc
+Comment=Open local documents in Google Docs or Microsoft Word Online
+Exec=mgdoc open %U
+Icon=mgdoc
+Terminal=false
+NoDisplay=true
+Categories=Office;
+MimeType=application/vnd.openxmlformats-officedocument.wordprocessingml.document;application/msword;application/vnd.ms-word.document.macroEnabled.12;application/vnd.openxmlformats-officedocument.wordprocessingml.template;application/vnd.ms-word.template.macroEnabled.12;text/plain;text/markdown;text/x-markdown;text/rtf;application/rtf;application/vnd.oasis.opendocument.text;

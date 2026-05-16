@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mgdoc"
+version = "0.1.0"
+description = "Ubuntu MIME handler for opening local documents in browser-based editors."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "MGDoc contributors"}]
+dependencies = [
+  "keyring>=24",
+  "requests>=2",
+]
+
+[project.scripts]
+mgdoc = "mgdoc.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
